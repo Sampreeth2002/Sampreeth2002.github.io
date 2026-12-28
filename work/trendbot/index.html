@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trendbot Daily, a case study by Sampreeth Miriyala</title>
+<meta name="description" content="How I built an AI news desk that finds, checks, writes, designs and publishes finance and tech posts to Instagram." />
+<meta name="author" content="Sampreeth Miriyala" />
+<meta name="theme-color" content="#0c0d10" />
+<link rel="canonical" href="https://sampreeth2002.github.io/work/trendbot/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sampreeth2002.github.io/work/trendbot/" />
+<meta property="og:title" content="Trendbot Daily, a case study by Sampreeth Miriyala" />
+<meta property="og:description" content="How I built an AI news desk that finds, checks, writes, designs and publishes finance and tech posts to Instagram." />
+<meta property="og:image" content="https://sampreeth2002.github.io/assets/img/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+<script>
+(function () {
+  var off = false;
+  try { off = localStorage.getItem("motion") === "off"; } catch (e) {}
+  if (!off) document.documentElement.classList.add("motion");
+})();
+</script>
+<link rel="stylesheet" href="../../assets/css/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="name" href="../../">Sampreeth Miriyala</a>
+  <nav aria-label="Primary">
+    <a href="../../#work">Work</a>
+    <a href="../../#about">About</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="case">
+  <section class="case-hero wrap">
+    <h1>Trendbot Daily</h1>
+    <p class="big">A finance and tech news page run by AI agents, from finding the story to pressing publish.</p>
+    <p class="note">A personal project, not connected to my job. Built with Python, Azure OpenAI and Playwright. <a href="https://www.instagram.com/thetrendbotdaily/" target="_blank" rel="noopener noreferrer">See it on Instagram</a></p>
+  </section>
+
+  <div class="band"><div class="wrap covers">
+    <img src="../../assets/img/trendbot/cover-comparison.webp" alt="Post cover: Google's $40.8B operating profit leaves Meta far behind" width="720" height="900" />
+    <img src="../../assets/img/trendbot/cover-preview.webp" alt="Post cover: Meta sales are expected to jump 26.2% while Tesla barely grows" width="720" height="900" />
+    <img src="../../assets/img/trendbot/cover-week.webp" alt="Post cover: Meta, Tesla and Netflix report this week" width="720" height="900" />
+    <img src="../../assets/img/trendbot/cover-recap.webp" alt="Post cover: Amazon led big tech winners at +4.98%" width="720" height="900" />
+  </div></div>
+
+  <section class="wrap split">
+    <h2>The goal</h2>
+    <div class="prose">
+      <p>I wanted a news page that needs almost no manual work and never publishes a number it can't back up. That second part shaped most of the design.</p>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <h2>From headline to post</h2>
+    <ol class="steps" style="--n:7">
+      <li style="--i:0"><h3>Collect</h3><p>It reads 30 news feeds, company filings and market data every hour.</p></li><li style="--i:1"><h3>Group</h3><p>Articles about the same event are merged, so each story gets one post.</p></li><li style="--i:2"><h3>Verify</h3><p>A story needs an official source or two independent publishers. Otherwise it waits, then gets dropped.</p></li><li style="--i:3"><h3>Pick</h3><p>An editor agent chooses what's worth posting, and it's allowed to choose nothing.</p></li><li style="--i:4"><h3>Write</h3><p>One agent drafts the post. Another critiques it and can send it back.</p></li><li style="--i:5"><h3>Design</h3><p>Slides and charts are rendered from templates, with artwork made for each story.</p></li><li style="--i:6"><h3>Publish</h3><p>It posts to Instagram and messages me with a button to stop it.</p></li>
+    </ol>
+  </section>
+
+  <section class="scene">
+    <div class="pin">
+    <div class="wrap">
+      <h2>One post, start to finish</h2>
+      <p class="lead">The writing, the chart and the artwork all came out of the pipeline.</p>
+    </div>
+    <div class="slides">
+      <img src="../../assets/img/trendbot/explainer-1.webp" alt="Slide 1. Cover: Google made $119.8B in sales in Q2 2026" width="720" height="900" loading="lazy" /><img src="../../assets/img/trendbot/explainer-2.webp" alt="Slide 2. Flow chart of how Google made money in Q2 2026" width="720" height="900" loading="lazy" /><img src="../../assets/img/trendbot/explainer-3.webp" alt="Slide 3. Search is still Google's cash engine" width="720" height="900" loading="lazy" /><img src="../../assets/img/trendbot/explainer-4.webp" alt="Slide 4. Cloud is no side project anymore" width="720" height="900" loading="lazy" /><img src="../../assets/img/trendbot/explainer-5.webp" alt="Slide 5. The surprise boost came outside the main business" width="720" height="900" loading="lazy" /><img src="../../assets/img/trendbot/explainer-6.webp" alt="Slide 6. What this means for you" width="720" height="900" loading="lazy" />
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <h2>Decisions that shaped it</h2>
+    <div class="prose">
+      <h3>Models write, code checks the numbers</h3>
+      <p>A second model reviews the writing, but I don't trust a model to catch a wrong figure. Plain code pulls every number out of the draft and looks for it in the source material. If it isn't there, the draft goes back.</p>
+      <h3>An editor instead of a score</h3>
+      <p>My first version ranked stories with a weighted formula, and it put the most covered story of the week below quieter ones. Now a model makes the final pick the way an editor would, while the hard rules, such as which topics are off limits, stay in code.</p>
+      <h3>A budget it has to live within</h3>
+      <p>The bot checks its own cloud bill. When spending runs ahead of the month, it switches to cheaper artwork and posts less often. If the money is nearly gone, it stops making new posts.</p>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <h2>The bug that posted twice</h2>
+    <div class="prose">
+      <p>One night the same story went up two or three times. Instagram had returned an error for posts that were, in fact, live. My retry logic believed the error and posted again.</p>
+      <p>Now, before any retry, the bot looks at the account's latest posts for the same caption. If it's already there, it records the post and moves on. An error only tells you that you didn't get an answer. It doesn't tell you nothing happened.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact wrap">
+    <h2>Working on something similar? I'd like to hear about it.</h2>
+    <a class="mail" href="mailto:miriyalasampreeth@gmail.com">miriyalasampreeth@gmail.com</a>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/sampreeth-miriyala/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/Sampreeth2002" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://x.com/sampreeth02" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a href="https://leetcode.com/u/Sampreeth_02/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+      <li><a href="mailto:miriyalasampreeth@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Ask for my résumé</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <p>© <span id="year">2026</span> Sampreeth Miriyala</p>
+  <button type="button" id="motion" hidden></button>
+  <a href="#">Back to top</a>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
